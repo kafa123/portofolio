@@ -17,7 +17,7 @@ const GROUPS: Group[] = [
     tone: "cyan",
     items: ["ASP.NET Core", "Laravel", "Next.js", "Prisma ORM"],
   },
-  { title: "Databases", tone: "orange", items: ["SQL Server", "MySQL", "PostgreSQL"] },
+  { title: "Databases", tone: "orange", items: ["SQL Server", "MySQL", "PostgreSQL","Firebase"] },
   {
     title: "Game Development",
     tone: "pink",
