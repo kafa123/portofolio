@@ -34,6 +34,7 @@ const PROJECTS: Project[] = [
       "Web-based inventory management system, including returnable package monitoring. Built application features, backend logic, database integration, and system testing. Evaluated against ISO/IEC 25010 for functional suitability, performance efficiency, and maintainability.",
     stack: ["ASP.NET Core", "C#", "SQL Server"],
     kind: "fullstack",
+    image: "/hino-flow.png"
   },
   {
     title: "Open MRI",
