@@ -1,20 +1,29 @@
-import About from "@/components/about";
-import Contact from "@/components/Contact";
+import Archive from "@/components/archive";
+import CinematicScroll from "@/components/cinematic-scroll";
+import Contact from "@/components/contact";
+import Experience from "@/components/experience";
 import Hero from "@/components/hero";
-import Navbar from "@/components/navbar";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-
+import ScrollMotion from "@/components/scroll-motion";
+import SiteFooter from "@/components/site-footer";
+import SiteHeader from "@/components/site-header";
+import Skills from "@/components/skills";
+import Work from "@/components/work";
 
 export default function Home() {
   return (
-    <main style={{ width: "100%", minHeight: "100vh" }}>
-      <Navbar />
-      <Hero />
-      <About/>
-      <Skills/>
-      <Projects/>
-      <Contact/>
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Work />
+        <Archive />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <SiteFooter />
+      <ScrollMotion />
+      <CinematicScroll />
+    </>
   );
 }
