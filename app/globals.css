@@ -10,6 +10,30 @@
   --rule: #cfcec5;
   --accent: #b93a12;
   --accent-press: #8f2c0e;
+
+  /* Kontak selalu berubah gelap saat digulir, di kedua tema. */
+  --contact-shade: #171916;
+  --contact-ink: #f4f3ee;
+  --contact-ink-2: #cfcec5;
+  --contact-rule: #3d4038;
+  --contact-accent: #f4f3ee;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #141512;
+  --ink: #f2f1ea;
+  --ink-2: #a9ada2;
+  --rule: #34372f;
+  --accent: #e4673b;
+  --accent-press: #f07c52;
+
+  --contact-shade: #0b0c09;
+  --contact-ink: #f2f1ea;
+  --contact-ink-2: #c6c9be;
+  --contact-rule: #2b2e26;
+  --contact-accent: #f2f1ea;
 }
 
 @theme inline {
@@ -48,6 +72,7 @@
     /* Offset untuk header sticky, bukan smooth scroll. */
     scroll-padding-top: 72px;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--paper);
   }
 
   body {
@@ -100,6 +125,92 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* Theme switch */
+.theme-switch {
+  --switch-w: 54px;
+  --switch-pad: 3px;
+  --switch-knob: 20px;
+  --switch-travel: calc(
+    var(--switch-w) - 2px - var(--switch-pad) * 2 - var(--switch-knob)
+  );
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: var(--switch-w);
+  height: 28px;
+  padding: var(--switch-pad);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--ink-2);
+}
+
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+  border-radius: 999px;
+}
+
+.theme-switch-icons {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+
+.theme-switch-icons svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.5;
+}
+
+.theme-switch-knob {
+  position: absolute;
+  top: var(--switch-pad);
+  left: var(--switch-pad);
+  display: grid;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  place-items: center;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--paper);
+  transition: transform 320ms cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.theme-switch-knob svg {
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  transition: opacity 160ms ease;
+}
+
+/* Server renders light, so the sun is the default state. */
+.theme-switch-icon-moon {
+  opacity: 0;
+}
+
+[data-theme="dark"] .theme-switch-icon-sun {
+  opacity: 0;
+}
+
+[data-theme="dark"] .theme-switch-icon-moon {
+  opacity: 1;
+}
+
+[data-theme="dark"] .theme-switch-knob {
+  transform: translateX(var(--switch-travel));
 }
 
 /* Hero 3D stage */
@@ -166,16 +277,16 @@ html.lenis body {
 
 /* Contact dark state */
 .contact-shade {
-  background-color: #171916;
+  background-color: var(--contact-shade);
 }
 
 [data-contact][data-dark="true"] {
-  --paper: #171916;
-  --ink: #f4f3ee;
-  --ink-2: #cfcec5;
-  --rule: #3d4038;
-  --accent: #f4f3ee;
-  --accent-press: #f4f3ee;
+  --paper: var(--contact-shade);
+  --ink: var(--contact-ink);
+  --ink-2: var(--contact-ink-2);
+  --rule: var(--contact-rule);
+  --accent: var(--contact-accent);
+  --accent-press: var(--contact-accent);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FileDown } from "lucide-react";
 import SectionLabel from "./section-label";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -112,6 +113,11 @@ export default function Hero() {
                     View projects
                   </a>
                   <a href="/CV_Nur_Muhammad_Kafabih.pdf" download className="inline-flex min-h-11 items-center rounded-[2px] border border-rule px-5 font-medium text-ink">
+                    <FileDown
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="-ml-0.5 mr-2 h-4 w-4 text-ink-2"
+                    />
                     Download CV
                   </a>
                 </div>
