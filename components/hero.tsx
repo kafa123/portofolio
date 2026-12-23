@@ -12,14 +12,28 @@ const WORDS = [
   "ASP.NET Core", "Laravel", "Next.js", "C#", "PHP", "Kotlin",
   "SQL Server", "MySQL", "PostgreSQL", "Firebase", "Prisma ORM",
   "EF Core", "Express.js", "Unity 2D", "Unreal Engine 5", "Backend",
+  "TypeScript", "JavaScript", "React", "Tailwind CSS", "Node.js",
+  "TypeORM", "REST API", "Android", "SQL", "Git", "Database",
+  "Web Development", "Game Development", "Software Engineering",
 ];
 
-// posisi [kiri %, atas %]
+// posisi [kiri %, atas %], sejajar dengan WORDS
 const SPOTS = [
   [18, 18], [68, 74], [75, 22], [24, 76], [48, 12], [14, 48],
   [84, 50], [52, 86], [32, 30], [66, 38], [34, 64], [70, 60],
   [50, 32], [20, 62], [80, 82], [50, 58],
+  [40, 20], [60, 24], [88, 12], [38, 44], [10, 34], [60, 80],
+  [12, 88], [88, 68], [7, 68], [60, 48], [36, 88], [78, 38],
+  [28, 12], [56, 70],
 ];
+
+const WORD_START = 0.8;
+const WORD_STAGGER = 0.2;
+const WORD_FADE_OUT_START = 1.4;
+const WORD_FADE_OUT = 0.6;
+const WORDS_DONE =
+  WORD_START + (WORDS.length - 1) * WORD_STAGGER + WORD_FADE_OUT_START + WORD_FADE_OUT;
+const ABOUT_AT = WORDS_DONE - 0.2;
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -44,13 +58,13 @@ export default function Hero() {
         tl.to(q(".intro-name"), { scale: 2.5, autoAlpha: 0, duration: 1.5 }, 0);
 
         q(".intro-word").forEach((word, i) => {
-          const at = 0.8 + i * 0.32;
+          const at = WORD_START + i * WORD_STAGGER;
           tl.fromTo(word, { z: -1000 }, { z: 700, duration: 2 }, at)
             .fromTo(word, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, at)
-            .to(word, { autoAlpha: 0, duration: 0.6 }, at + 1.4);
+            .to(word, { autoAlpha: 0, duration: WORD_FADE_OUT }, at + WORD_FADE_OUT_START);
         });
 
-        tl.fromTo(q(".intro-about"), { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 1.5 }, 7.4)
+        tl.fromTo(q(".intro-about"), { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 1.5 }, ABOUT_AT)
           .to({}, { duration: 1.2 }); // jeda untuk membaca
       },
       root
