@@ -77,7 +77,6 @@
 
   body {
     margin: 0;
-    background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
@@ -127,90 +126,224 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Theme switch */
+/* Theme switch: eclipse */
 .theme-switch {
-  --switch-w: 54px;
-  --switch-pad: 3px;
-  --switch-knob: 20px;
-  --switch-travel: calc(
-    var(--switch-w) - 2px - var(--switch-pad) * 2 - var(--switch-knob)
-  );
+  --w: 80px;
+  --h: 38px;
+  --knob: 32px;
+  --pad: 3px;
+  --travel: calc(var(--w) - var(--pad) * 2 - var(--knob));
 
   position: relative;
-  display: inline-flex;
+  display: inline-block;
   flex: none;
-  align-items: center;
-  width: var(--switch-w);
-  height: 28px;
-  padding: var(--switch-pad);
-  border: 1px solid var(--rule);
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  box-shadow:
+    inset 2px 2px 5px rgb(0 0 0 / 0.22),
+    inset -1px -1px 3px rgb(255 255 255 / 0.9);
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 200ms ease, background-color 200ms ease;
+  transition: box-shadow 700ms ease;
 }
 
-.theme-switch:hover {
-  border-color: var(--ink-2);
+/* Smaller on phones so the header still fits. */
+@media (max-width: 479px) {
+  .theme-switch {
+    --w: 52px;
+    --h: 28px;
+    --knob: 22px;
+  }
 }
 
 .theme-switch::after {
   content: "";
   position: absolute;
-  inset: -8px -2px;
-  border-radius: 999px;
+  inset: -5px -2px;
 }
 
-.theme-switch-icons {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--ink-2);
-}
-
-.theme-switch-icons svg {
-  width: 12px;
-  height: 12px;
-  opacity: 0.5;
-}
-
-.theme-switch-knob {
+.theme-switch-sun,
+.theme-switch-moon {
   position: absolute;
-  top: var(--switch-pad);
-  left: var(--switch-pad);
-  display: grid;
-  width: var(--switch-knob);
-  height: var(--switch-knob);
-  place-items: center;
-  border-radius: 999px;
-  background-color: var(--ink);
-  color: var(--paper);
-  transition: transform 320ms cubic-bezier(0.3, 0.9, 0.35, 1);
+  top: var(--pad);
+  left: var(--pad);
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
 }
 
-.theme-switch-knob svg {
-  grid-area: 1 / 1;
-  width: 12px;
-  height: 12px;
-  transition: opacity 160ms ease;
+/* The sun never moves; the moon slides over it. */
+.theme-switch-sun {
+  translate: var(--travel) 0;
+  scale: 0.95;
+  background: radial-gradient(circle, #fffef0 45%, #fff8c4 75%, #ffe478 100%);
+  box-shadow:
+    0 0 6px 1px rgb(255 236 150 / 0.9),
+    0 0 26px 8px rgb(255 232 170 / 0.55);
+  transition: box-shadow 700ms ease 500ms;
 }
 
-/* Server renders light, so the sun is the default state. */
-.theme-switch-icon-moon {
+/* Orange dusk disc: fades to pale yellow as the sun is uncovered. */
+.theme-switch-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, #e88a3c 40%, #c9601f 100%);
   opacity: 0;
+  transition: opacity 600ms ease 650ms;
 }
 
-[data-theme="dark"] .theme-switch-icon-sun {
-  opacity: 0;
-}
-
-[data-theme="dark"] .theme-switch-icon-moon {
+[data-theme="dark"] .theme-switch-sun::after {
   opacity: 1;
+  transition-delay: 750ms;
 }
 
-[data-theme="dark"] .theme-switch-knob {
-  transform: translateX(var(--switch-travel));
+.theme-switch-moon {
+  display: block;
+  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.28);
+  transition:
+    translate 1100ms cubic-bezier(0.55, 0, 0.25, 1),
+    box-shadow 900ms ease;
+}
+
+.theme-switch-moon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Peek toward the other state on hover. */
+@media (hover: hover) {
+  .theme-switch:hover .theme-switch-moon {
+    translate: 7px 0;
+  }
+
+  [data-theme="dark"] .theme-switch:hover .theme-switch-moon {
+    translate: calc(var(--travel) - 5px) 0;
+  }
+}
+
+[data-theme="dark"] .theme-switch {
+  box-shadow:
+    inset 2px 2px 6px rgb(0 0 0 / 0.7),
+    inset -1px -1px 2px rgb(255 255 255 / 0.05);
+}
+
+[data-theme="dark"] .theme-switch-sun {
+  box-shadow:
+    0 0 6px 1px rgb(220 110 40 / 0),
+    0 0 26px 8px rgb(220 110 40 / 0);
+}
+
+[data-theme="dark"] .theme-switch .theme-switch-moon {
+  transition:
+    translate 750ms cubic-bezier(0.55, 0, 0.25, 1),
+    box-shadow 600ms ease 550ms;
+}
+
+[data-theme="dark"] .theme-switch-moon {
+  translate: var(--travel) 0;
+  box-shadow:
+    0 0 0 1px rgb(255 248 235 / 0.55),
+    0 0 6px 1px rgb(255 244 225 / 0.45),
+    0 0 18px 4px rgb(255 235 215 / 0.18);
+}
+
+/* Darken only the surface, so the corona keeps its brightness. */
+.theme-switch-moon svg {
+  transition: filter 500ms ease 450ms;
+}
+
+[data-theme="dark"] .theme-switch-moon svg {
+  filter: brightness(0.13);
+}
+
+/* Night sky */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 23px 41px, #fff, transparent),
+    radial-gradient(1px 1px at 131px 187px, #cfd6ff, transparent),
+    radial-gradient(1px 1px at 257px 73px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 79px 263px, #ffeeda, transparent),
+    radial-gradient(1px 1px at 311px 229px, #fff, transparent),
+    radial-gradient(1px 1px at 189px 331px, #aab, transparent);
+  background-size:
+    337px 353px,
+    281px 307px,
+    419px 383px,
+    373px 401px,
+    457px 431px,
+    233px 367px;
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.7;
+  transition: opacity 1400ms ease 900ms;
+}
+
+/* Sky colour passes through dusk / dawn instead of fading straight. */
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ee;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #171916;
+}
+
+@property --ink-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #585c55;
+}
+
+:root[data-theme-anim="dark"] {
+  animation:
+    sky-to-dark 1000ms ease-in-out 150ms both,
+    ink-to-dark 1000ms linear 150ms both;
+}
+
+:root[data-theme-anim="light"] {
+  animation:
+    sky-to-light 1600ms ease-in-out 200ms both,
+    ink-to-light 1600ms linear 200ms both;
+}
+
+@keyframes sky-to-dark {
+  from { --paper: #f4f3ee; }
+  45% { --paper: #66708c; }
+  to { --paper: #141512; }
+}
+
+@keyframes sky-to-light {
+  from { --paper: #141512; }
+  30% { --paper: #46332c; }
+  60% { --paper: #8c89a6; }
+  to { --paper: #f4f3ee; }
+}
+
+@keyframes ink-to-dark {
+  0%, 30% { --ink: #171916; --ink-2: #585c55; }
+  55%, 100% { --ink: #f2f1ea; --ink-2: #a9ada2; }
+}
+
+@keyframes ink-to-light {
+  0%, 55% { --ink: #f2f1ea; --ink-2: #a9ada2; }
+  80%, 100% { --ink: #171916; --ink-2: #585c55; }
 }
 
 /* Hero 3D stage */
@@ -303,6 +436,15 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  :root[data-theme-anim] {
+    animation: none;
+  }
+
+  .theme-switch *,
+  .theme-switch *::after {
+    transition-delay: 0s !important;
   }
 
   .hero-name,
